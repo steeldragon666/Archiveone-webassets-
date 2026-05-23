@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0d;--ink-2:#131316;--ink-3:#1c1c20;
+    --bone:#f0ebe2;--bone-2:#cdc7bd;--bone-3:#8a857c;--bone-4:#5d594f;
+    --amber:#e1a23a;--amber-soft:#b88a3d;--sage:#7a9685;--rust:#c46a48;
+    --rule:rgba(240,235,226,.10);--rule-strong:rgba(240,235,226,.22);
+    --f-serif:"Fraunces","Times New Roman",serif;
+    --f-sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--bone);font-family:var(--f-sans);}
+  .stage{padding:24px;box-sizing:border-box;width:700px;}
+  .mono{font-family:var(--f-mono);letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--bone-3);}
+  .mono--amber{color:var(--amber);}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3);}
+  .diamond{display:inline-block;background:var(--amber);transform:rotate(45deg);}
+  .diamond--outline{background:transparent;border:1px solid var(--amber);}
+</style></head><body><div class="stage">
+  <div style="padding:18px 22px;background:var(--ink-2);border:1px solid var(--rule-strong);border-radius:4px;">
+    <div style="display:grid;grid-template-columns:130px 1fr 70px 80px;padding:8px 0;border-bottom:1px solid var(--rule-strong);font-family:var(--f-mono);font-size:10px;color:var(--bone-3);letter-spacing:.18em;">
+      <span>RIGHT</span><span>SCOPE</span><span style="text-align:center;">CLAIMANT</span><span style="text-align:center;">CONSULT.</span>
+    </div>
+    
+      <div style="display:grid;grid-template-columns:130px 1fr 70px 80px;padding:10px 0;align-items:center;border-bottom:1px solid var(--rule);">
+        <span style="font-family:var(--f-mono);font-size:11px;color:var(--amber);letter-spacing:.14em;">READ</span>
+        <span style="font-family:var(--f-sans);font-size:12px;color:var(--bone-3);">—</span>
+        <span style="text-align:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#e1a23a" stroke-width="2"><polyline points="3 9 7 13 15 4"/></svg></span>
+        <span style="text-align:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#e1a23a" stroke-width="2"><polyline points="3 9 7 13 15 4"/></svg></span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 1fr 70px 80px;padding:10px 0;align-items:center;border-bottom:1px solid var(--rule);">
+        <span style="font-family:var(--f-mono);font-size:11px;color:var(--amber);letter-spacing:.14em;">WRITE</span>
+        <span style="font-family:var(--f-sans);font-size:12px;color:var(--bone-3);">within scope</span>
+        <span style="text-align:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#e1a23a" stroke-width="2"><polyline points="3 9 7 13 15 4"/></svg></span>
+        <span style="text-align:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#e1a23a" stroke-width="2"><polyline points="3 9 7 13 15 4"/></svg></span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 1fr 70px 80px;padding:10px 0;align-items:center;border-bottom:none;">
+        <span style="font-family:var(--f-mono);font-size:11px;color:var(--amber);letter-spacing:.14em;">REVOKE</span>
+        <span style="font-family:var(--f-sans);font-size:12px;color:var(--bone-3);">any time · any party</span>
+        <span style="text-align:center;"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="#e1a23a" stroke-width="2"><polyline points="3 9 7 13 15 4"/></svg></span>
+        <span style="text-align:center;"><span style="display:inline-block;width:12px;height:1px;background:#5d594f;vertical-align:middle;"></span></span>
+      </div>
+  </div>
+  <div class="label-row"><span>PERMISSION MATRIX</span><span>AMBER CHECK · BONE-4 EMDASH</span></div>
+</div></body></html>

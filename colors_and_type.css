@@ -1,0 +1,167 @@
+/* ArchiveOne Design Tokens
+ * --------------------------------------------------------------------
+ * These are the canonical names. Source of truth = chrome.jsx where
+ * the live broadcast components use the same values.
+ *
+ * Naming convention:
+ *   --ink-*    : dark surface tones (background → elevated cards)
+ *   --bone-*   : light text tones (high → low emphasis)
+ *   --amber*   : the single accent colour
+ *   --sage     : secondary supporting accent (rare)
+ *   --rule-*   : 1px borders and dividers
+ *   --f-*      : font families
+ *   --t-*      : type scale tokens
+ *   --s-*      : spacing tokens
+ * -------------------------------------------------------------------- */
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  --ink:        #0b0b0d;  /* page / stage background */
+  --ink-2:      #131316;  /* cards, panels */
+  --ink-3:      #1c1c20;  /* hover, nested surface */
+
+  /* ── Text / foreground (Bone scale) ───────────────────────── */
+  --bone:       #f0ebe2;  /* primary text, display */
+  --bone-2:     #cdc7bd;  /* secondary text, lede */
+  --bone-3:     #8a857c;  /* tertiary / mono labels */
+  --bone-4:     #5d594f;  /* quaternary / disabled */
+
+  /* ── Accents ──────────────────────────────────────────────── */
+  --amber:      #e1a23a;  /* THE accent — used sparingly */
+  --amber-soft: #b88a3d;  /* progress-rail "in flight" */
+  --sage:       #7a9685;  /* secondary supporting */
+  --rust:       #c46a48;  /* warning / "rising" only */
+
+  /* ── Borders / rules ──────────────────────────────────────── */
+  --rule:        rgba(240, 235, 226, 0.10);  /* internal dividers */
+  --rule-strong: rgba(240, 235, 226, 0.22);  /* card borders */
+
+  /* ── Fonts ────────────────────────────────────────────────── */
+  --f-serif: "Fraunces", "Times New Roman", serif;
+  --f-sans:  "Geist", ui-sans-serif, system-ui, sans-serif;
+  --f-mono:  "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── Type scale (1920×1080 stage) ─────────────────────────── */
+  /* Display */
+  --t-display-xl:   168px;  /* cold-open / end-card line */
+  --t-display-lg:   140px;  /* secondary cold-open / offer headline */
+  --t-display-md:    88px;  /* scene title (1-line) */
+  --t-display-sm:    72px;  /* sealed block number */
+  --t-headline:      44px;  /* tagline */
+  --t-stat-xxl:     480px;  /* huge stat (Scene 9 of Video 1) */
+
+  /* Body */
+  --t-body-lg: 22px;  /* lede under headline */
+  --t-body:    16px;  /* card body */
+  --t-body-sm: 13px;  /* row text in panels */
+
+  /* Mono / micro */
+  --t-mono-lg:  14px;  /* stage labels, eyebrows */
+  --t-mono:     12px;  /* row labels in tables */
+  --t-mono-sm: 10.5px; /* micro captions, registration text */
+  --t-mono-xs:    9px; /* hash settling, chain marks */
+
+  /* ── Letter-spacing for mono labels ──────────────────────── */
+  --tracking-mono:        0.18em;  /* default for ALL-CAPS mono */
+  --tracking-mono-tight:  0.12em;  /* dense rows */
+  --tracking-mono-loose:  0.22em;  /* hero eyebrows */
+
+  /* ── Line-height ─────────────────────────────────────────── */
+  --lh-display: 0.92;
+  --lh-title:   1.00;
+  --lh-body:    1.50;
+  --lh-mono:    1.20;
+
+  /* ── Spacing scale ───────────────────────────────────────── */
+  --s-1:   4px;
+  --s-2:   8px;
+  --s-3:  14px;
+  --s-4:  18px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+
+  /* Stage gutters */
+  --gutter-x: 200px;  /* outer left/right margin on 1920 stage */
+  --gutter-y: 260px;  /* below top chrome for headline */
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-card:  4px;    /* document-like */
+  --radius-chip:  2px;    /* hairline */
+  --radius-pill: 999px;   /* timestamp pill only */
+  --radius-phone: 52px;   /* device frames */
+
+  /* ── Elevation (used sparingly) ──────────────────────────── */
+  --shadow-card:   0 30px 80px rgba(0, 0, 0, 0.5);
+  --shadow-phone:  0 40px 100px rgba(0, 0, 0, 0.6),
+                   inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-amber-glow: 0 0 20px rgba(225, 162, 58, 0.20);  /* "just sealed" */
+}
+
+/* ── Semantic helpers ────────────────────────────────────── */
+body, html { background: var(--ink); color: var(--bone); }
+
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: var(--t-mono-lg);
+  letter-spacing: var(--tracking-mono-loose);
+  color: var(--bone-3);
+  text-transform: uppercase;
+}
+
+.eyebrow--amber { color: var(--amber); }
+
+.display {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: var(--t-display-xl);
+  line-height: var(--lh-display);
+  letter-spacing: -0.035em;
+  color: var(--bone);
+}
+
+.scene-title {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: var(--t-display-md);
+  line-height: var(--lh-title);
+  letter-spacing: -0.025em;
+  color: var(--bone);
+}
+
+.lede {
+  font-family: var(--f-sans);
+  font-size: var(--t-body-lg);
+  line-height: var(--lh-body);
+  color: var(--bone-2);
+  max-width: 720px;
+}
+
+.mono-label {
+  font-family: var(--f-mono);
+  font-size: var(--t-mono-lg);
+  letter-spacing: var(--tracking-mono-loose);
+  color: var(--amber);
+  text-transform: uppercase;
+}
+
+.accent-italic {
+  font-style: italic;
+  color: var(--amber);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.card {
+  background: var(--ink-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: var(--s-5);
+}
+
+.rule-h {
+  height: 1px;
+  background: var(--amber);
+  opacity: 0.7;
+}

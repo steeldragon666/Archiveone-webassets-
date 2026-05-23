@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClaimSure — R&amp;D Tax, reimagined for the one-strike era.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0d;
+  --ink-2:#131316;
+  --ink-3:#1c1c20;
+  --bone:#f0ebe2;
+  --bone-2:#cdc7bd;
+  --bone-3:#8a857c;
+  --amber:#e1a23a;
+  --amber-soft:#b88a3d;
+  --sage:#7a9685;
+  --rule:rgba(240,235,226,.10);
+  --rule-strong:rgba(240,235,226,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--bone);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden}
+::selection{background:var(--amber);color:var(--ink)}
+
+.serif{font-family:"Fraunces",serif;font-optical-sizing:auto;font-variation-settings:"opsz" 96, "SOFT" 30, "WONK" 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variation-settings:normal}
+
+/* ── grid + chain backdrop ─────────────────────────────────────────── */
+.bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55}
+.bg-grid::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(240,235,226,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240,235,226,.035) 1px, transparent 1px);
+  background-size:96px 96px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 95%);
+}
+.bg-noise{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:0 32px}
+@media (max-width:640px){.wrap{padding:0 22px}}
+
+/* ── top bar ───────────────────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,11,13,.6);border-bottom:1px solid var(--rule)}
+.top-row{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:13px;letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces";font-weight:600;font-size:21px;letter-spacing:-.01em}
+.brand .dot{width:8px;height:8px;background:var(--amber);border-radius:1px;display:inline-block;transform:rotate(45deg)}
+.top nav a{color:var(--bone-2);text-decoration:none;margin-left:28px;font-size:13px}
+.top nav a:hover{color:var(--bone)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule-strong);padding:6px 12px;border-radius:999px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.06em;color:var(--bone-2)}
+.pill .live{width:6px;height:6px;background:var(--amber);border-radius:50%;box-shadow:0 0 0 0 rgba(225,162,58,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(225,162,58,.6)}70%{box-shadow:0 0 0 10px rgba(225,162,58,0)}100%{box-shadow:0 0 0 0 rgba(225,162,58,0)}}
+
+/* ── hero ──────────────────────────────────────────────────────────── */
+.hero{padding:120px 0 80px;position:relative}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.18em;color:var(--bone-3);text-transform:uppercase;margin-bottom:36px}
+.eyebrow .line{flex:0 0 64px;height:1px;background:var(--amber);opacity:.7}
+.h1{font-family:"Fraunces";font-weight:300;font-size:clamp(56px,9.2vw,148px);line-height:.92;letter-spacing:-.035em;color:var(--bone)}
+.h1 em{font-style:italic;font-weight:300;color:var(--amber);font-variation-settings:"opsz" 144, "SOFT" 100}
+.h1 span.under{position:relative;display:inline-block}
+.h1 span.under::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:2px;background:var(--amber);opacity:.6}
+.hero-sub{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;margin-top:64px;align-items:end}
+@media (max-width:900px){.hero-sub{grid-template-columns:1fr;gap:36px}}
+.hero-sub p{font-size:20px;line-height:1.5;color:var(--bone-2);max-width:62ch}
+.hero-meta{display:flex;flex-direction:column;gap:14px;font-family:"JetBrains Mono";font-size:11.5px;color:var(--bone-3);letter-spacing:.04em}
+.hero-meta .k{color:var(--bone)}
+.hero-meta .row{display:flex;justify-content:space-between;gap:24px;padding:10px 0;border-top:1px solid var(--rule)}
+.hero-meta .row:last-child{border-bottom:1px solid var(--rule)}
+
+/* ── timestamp strip ───────────────────────────────────────────────── */
+.stamp{margin-top:80px;display:flex;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--bone-3);overflow:hidden}
+.stamp .seal{width:10px;height:10px;border:1px solid var(--amber);transform:rotate(45deg);flex-shrink:0}
+.stamp .scroll{display:flex;gap:48px;white-space:nowrap;animation:tape 60s linear infinite}
+@keyframes tape{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stamp .scroll span{display:inline-flex;align-items:center;gap:14px}
+.stamp .scroll i{display:inline-block;width:4px;height:4px;background:var(--amber);border-radius:50%;font-style:normal}
+
+/* ── section heading ──────────────────────────────────────────────── */
+section{padding:120px 0;position:relative}
+.section-mark{display:grid;grid-template-columns:120px 1fr;gap:48px;align-items:start;margin-bottom:64px}
+@media (max-width:780px){.section-mark{grid-template-columns:1fr;gap:18px}}
+.section-mark .num{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.18em;color:var(--amber)}
+.section-mark h2{font-family:"Fraunces";font-weight:300;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.02em;color:var(--bone)}
+.section-mark h2 em{font-style:italic;color:var(--bone-2)}
+.section-mark .lede{margin-top:20px;color:var(--bone-2);max-width:60ch;font-size:18px;line-height:1.55}
+
+/* ── problem ──────────────────────────────────────────────────────── */
+.problem-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.problem-grid .card{grid-column:span 4;background:var(--ink-2);border:1px solid var(--rule);padding:32px;position:relative}
+@media (max-width:900px){.problem-grid .card{grid-column:span 12}}
+.problem-grid .card .ix{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.14em;margin-bottom:18px;display:flex;justify-content:space-between}
+.problem-grid .card h3{font-family:"Fraunces";font-weight:400;font-size:26px;line-height:1.15;margin-bottom:14px;letter-spacing:-.01em}
+.problem-grid .card p{color:var(--bone-2);font-size:15.5px;line-height:1.55}
+.problem-grid .card.featured{grid-column:span 8;background:linear-gradient(135deg, #1a1612 0%, #131316 100%);border-color:rgba(225,162,58,.25)}
+@media (max-width:900px){.problem-grid .card.featured{grid-column:span 12}}
+.problem-grid .card.featured h3{font-size:36px;font-family:"Fraunces";font-weight:300}
+.problem-grid .card.featured h3 em{font-style:italic;color:var(--amber)}
+
+/* ── products ─────────────────────────────────────────────────────── */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:900px){.products{grid-template-columns:1fr}}
+.product{background:var(--ink-2);border:1px solid var(--rule);padding:48px;position:relative;overflow:hidden}
+.product::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--amber);opacity:.4}
+.product .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.16em;color:var(--bone-3);text-transform:uppercase;margin-bottom:24px}
+.product h3{font-family:"Fraunces";font-weight:300;font-size:42px;line-height:1.05;margin-bottom:18px;letter-spacing:-.02em}
+.product h3 em{font-style:italic;color:var(--amber)}
+.product .who{color:var(--bone-3);font-family:"JetBrains Mono";font-size:12px;letter-spacing:.05em;margin-bottom:28px}
+.product ul{list-style:none;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+.product ul li{display:grid;grid-template-columns:14px 1fr;gap:14px;color:var(--bone-2);font-size:15px;line-height:1.5}
+.product ul li::before{content:"";width:6px;height:6px;background:var(--amber);margin-top:9px;display:block;transform:rotate(45deg)}
+.product ul li b{color:var(--bone);font-weight:500}
+
+/* ── how it works ─────────────────────────────────────────────────── */
+.flow{position:relative}
+.flow::before{
+  content:"";position:absolute;left:54px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom, transparent 0%, var(--amber) 8%, var(--amber) 92%, transparent 100%);
+  opacity:.5;
+}
+@media (max-width:780px){.flow::before{left:18px}}
+.step{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:34px 0;border-bottom:1px solid var(--rule);position:relative}
+.step:last-child{border-bottom:none}
+@media (max-width:780px){.step{grid-template-columns:50px 1fr;gap:18px}}
+.step .marker{position:relative;display:flex;align-items:flex-start;gap:14px;font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.14em}
+.step .marker .node{width:14px;height:14px;border:1px solid var(--amber);background:var(--ink);transform:rotate(45deg);flex-shrink:0;margin-top:4px;position:relative;z-index:2}
+.step .marker .node::after{content:"";position:absolute;inset:3px;background:var(--amber);opacity:.0}
+.step:hover .marker .node::after{opacity:.6}
+.step h4{font-family:"Fraunces";font-weight:400;font-size:30px;line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
+.step h4 em{font-style:italic;color:var(--bone-2);font-weight:300}
+.step p{color:var(--bone-2);font-size:16px;line-height:1.6;max-width:68ch}
+.step .stamp-line{margin-top:18px;font-family:"JetBrains Mono";font-size:10.5px;color:var(--bone-3);letter-spacing:.08em;display:flex;gap:18px;flex-wrap:wrap}
+.step .stamp-line span{display:inline-flex;align-items:center;gap:8px}
+.step .stamp-line span::before{content:"";width:5px;height:5px;background:var(--amber);border-radius:50%}
+
+/* ── differentiator pillars ───────────────────────────────────────── */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:780px){.pillars{grid-template-columns:1fr}}
+.pillar{background:var(--ink);padding:44px;position:relative}
+.pillar .ix{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.16em;margin-bottom:22px}
+.pillar h4{font-family:"Fraunces";font-weight:400;font-size:24px;line-height:1.18;margin-bottom:12px;letter-spacing:-.01em}
+.pillar h4 em{font-style:italic;color:var(--amber)}
+.pillar p{color:var(--bone-2);font-size:15px;line-height:1.55}
+
+/* ── big stat ─────────────────────────────────────────────────────── */
+.stat{padding:140px 0;text-align:left;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+@media (max-width:780px){.stat{grid-template-columns:1fr;gap:32px}}
+.stat .num{font-family:"Fraunces";font-weight:300;font-size:clamp(120px,18vw,260px);line-height:.85;letter-spacing:-.05em;color:var(--bone)}
+.stat .num em{font-style:italic;color:var(--amber);font-weight:300}
+.stat .copy h3{font-family:"Fraunces";font-weight:300;font-size:30px;line-height:1.15;margin-bottom:14px;letter-spacing:-.01em}
+.stat .copy p{color:var(--bone-2);font-size:17px;line-height:1.55}
+.stat .copy .sig{margin-top:24px;font-family:"JetBrains Mono";font-size:11px;color:var(--bone-3);letter-spacing:.08em}
+
+/* ── sovereignty band ─────────────────────────────────────────────── */
+.sov{background:linear-gradient(180deg, transparent, rgba(225,162,58,.04));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.sov-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;padding:80px 0}
+@media (max-width:900px){.sov-inner{grid-template-columns:1fr;gap:32px}}
+.sov h3{font-family:"Fraunces";font-weight:300;font-size:46px;line-height:1.05;letter-spacing:-.025em}
+.sov h3 em{font-style:italic;color:var(--amber)}
+.sov ul{list-style:none;display:flex;flex-direction:column;gap:22px}
+.sov ul li{display:grid;grid-template-columns:54px 1fr;gap:18px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.sov ul li:last-child{border-bottom:none;padding-bottom:0}
+.sov ul li .k{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.14em;padding-top:3px}
+.sov ul li .v b{color:var(--bone);font-weight:500;display:block;margin-bottom:4px;font-size:16px}
+.sov ul li .v span{color:var(--bone-2);font-size:14.5px;line-height:1.55}
+
+/* ── roadmap ──────────────────────────────────────────────────────── */
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.roadmap{grid-template-columns:1fr}}
+.rm{background:var(--ink-2);border:1px solid var(--rule);padding:34px;position:relative}
+.rm .when{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.18em;margin-bottom:18px;display:flex;justify-content:space-between}
+.rm h4{font-family:"Fraunces";font-weight:400;font-size:22px;line-height:1.15;margin-bottom:12px;letter-spacing:-.01em}
+.rm h4 em{font-style:italic;color:var(--amber)}
+.rm p{color:var(--bone-2);font-size:14.5px;line-height:1.55}
+.rm .delta{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);font-family:"JetBrains Mono";font-size:11px;color:var(--bone-3);letter-spacing:.06em}
+
+/* ── close ────────────────────────────────────────────────────────── */
+.close{text-align:left;padding:160px 0 80px}
+.close h2{font-family:"Fraunces";font-weight:300;font-size:clamp(48px,7.4vw,118px);line-height:.95;letter-spacing:-.035em;max-width:18ch}
+.close h2 em{font-style:italic;color:var(--amber)}
+.close .sig{margin-top:48px;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--rule);padding-top:24px;font-family:"JetBrains Mono";font-size:11.5px;color:var(--bone-3);letter-spacing:.08em;flex-wrap:wrap;gap:18px}
+.close .sig .right{text-align:right}
+.close .sig .k{color:var(--bone)}
+
+footer{padding:36px 0 48px;border-top:1px solid var(--rule);font-family:"JetBrains Mono";font-size:11px;color:var(--bone-3);letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+/* ── reveal ───────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* small embellishment for the hero diamond stamp */
+.stamp-card{position:absolute;right:32px;top:200px;border:1px solid var(--rule-strong);padding:18px 22px;background:rgba(11,11,13,.6);backdrop-filter:blur(10px);font-family:"JetBrains Mono";font-size:10.5px;color:var(--bone-2);letter-spacing:.08em;line-height:1.6;display:none}
+@media (min-width:1100px){.stamp-card{display:block}}
+.stamp-card .head{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--amber)}
+.stamp-card .head .d{width:8px;height:8px;border:1px solid var(--amber);transform:rotate(45deg)}
+.stamp-card .hash{color:var(--bone-3);word-break:break-all;max-width:230px}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-noise"></div>
+
+<!-- top bar -->
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand"><span class="dot"></span>ClaimSure</div>
+    <nav class="hidden-sm">
+      <a href="#problem">The Problem</a>
+      <a href="#how">How It Works</a>
+      <a href="#sovereignty">Data</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <span class="pill"><span class="live"></span>Built for FY26 R&amp;DTI</span>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero wrap">
+  <div class="eyebrow"><span class="line"></span><span>Omniscient AI · Sovereign R&amp;DTI Platform · Est. 2026</span></div>
+  <h1 class="h1 serif">
+    R&amp;D Tax,<br>
+    <em>reimagined</em> for the<br>
+    <span class="under">one-strike</span> era.
+  </h1>
+
+  <div class="stamp-card">
+    <div class="head"><span class="d"></span><span>EVIDENCE STAMP</span></div>
+    <div>2026.05.21 · 14:23:07 AEST</div>
+    <div>CHAIN BLOCK · #00184_2A</div>
+    <div class="hash">0x7f3a&hellip;c4e1 · IMMUTABLE</div>
+  </div>
+
+  <div class="hero-sub">
+    <p>ClaimSure is the first AI platform purpose-built for the Australian R&amp;D Tax Incentive. Forward-looking, evidence-immutable, consultant-grade. Engineered around the new one-strike examination model so a single missing record never costs a client their refund.</p>
+    <div class="hero-meta">
+      <div class="row"><span>Format</span><span class="k">Consultant platform + white-label mobile</span></div>
+      <div class="row"><span>For</span><span class="k">R&amp;DTI consultants &amp; their claimants</span></div>
+      <div class="row"><span>Time saved</span><span class="k">85–95% of consultant hours</span></div>
+      <div class="row"><span>Evidence</span><span class="k">Blockchain-anchored &middot; GitHub mirrored</span></div>
+    </div>
+  </div>
+
+  <!-- timestamp ticker -->
+  <div class="stamp">
+    <span class="seal"></span>
+    <div class="scroll">
+      <span>STAMPED · 2026.05.21 · 14:23 · CHAIN BLOCK #00184_2A</span>
+      <span><i></i></span>
+      <span>ATO SIGNAL · TAXPAYER ALERT MONITORED · 14:01</span>
+      <span><i></i></span>
+      <span>AUSINDUSTRY · GUIDANCE INGESTED · 09:42</span>
+      <span><i></i></span>
+      <span>EXPENDITURE · XERO SYNC · 47 TXNS APPORTIONED</span>
+      <span><i></i></span>
+      <span>BODY BY MICHAEL · CASE LAW INDEXED</span>
+      <span><i></i></span>
+      <span>GQHC · PRECEDENT WEIGHTED</span>
+      <span><i></i></span>
+      <span>ARISTOCRAT · DOCTRINE APPLIED</span>
+      <span><i></i></span>
+      <!-- duplicated for seamless loop -->
+      <span>STAMPED · 2026.05.21 · 14:23 · CHAIN BLOCK #00184_2A</span>
+      <span><i></i></span>
+      <span>ATO SIGNAL · TAXPAYER ALERT MONITORED · 14:01</span>
+      <span><i></i></span>
+      <span>AUSINDUSTRY · GUIDANCE INGESTED · 09:42</span>
+      <span><i></i></span>
+      <span>EXPENDITURE · XERO SYNC · 47 TXNS APPORTIONED</span>
+      <span><i></i></span>
+      <span>BODY BY MICHAEL · CASE LAW INDEXED</span>
+      <span><i></i></span>
+      <span>GQHC · PRECEDENT WEIGHTED</span>
+      <span><i></i></span>
+      <span>ARISTOCRAT · DOCTRINE APPLIED</span>
+      <span><i></i></span>
+    </div>
+    <span class="seal"></span>
+  </div>
+</section>
+
+<!-- problem -->
+<section id="problem" class="wrap reveal">
+  <div class="section-mark">
+    <div class="num">01 — THE NEW REALITY</div>
+    <div>
+      <h2 class="serif">The R&amp;DTI is now <em>unforgiving</em>. The old way of preparing claims is over.</h2>
+      <p class="lede">FY25–26 introduced the one-strike examination model, an expanded registration form, and a string of court decisions that have left consultants personally exposed. The program is no longer survivable by spreadsheet, retrospective hypothesis, and trust.</p>
+    </div>
+  </div>
+
+  <div class="problem-grid">
+    <div class="card featured">
+      <div class="ix"><span>01 / FEATURED</span><span>RISK</span></div>
+      <h3 class="serif">One missing record can wipe out an <em>entire claim</em>.</h3>
+      <p>Under the one-strike examination model, a single contemporaneous evidence gap is grounds for full disallowance. Consultants no longer get the benefit of the doubt — the burden is on the claimant to prove the activity existed, in time, in the form the law requires.</p>
+    </div>
+    <div class="card">
+      <div class="ix"><span>02</span><span>LIABILITY</span></div>
+      <h3 class="serif">Consultants are now personally on the hook.</h3>
+      <p>Body by Michael, GQHC, Aristocrat — recent decisions have pushed the consultant's duty of care into territory where defective files create personal exposure, not just client refund losses.</p>
+    </div>
+    <div class="card">
+      <div class="ix"><span>03</span><span>METHOD</span></div>
+      <h3 class="serif">Hypothesis written after the fact fails.</h3>
+      <p>The doctrine is clear: the hypothesis must precede the experiment. Reconstructed narratives at June 30 are increasingly being struck down on examination, regardless of how technically correct they read.</p>
+    </div>
+    <div class="card">
+      <div class="ix"><span>04</span><span>TIME</span></div>
+      <h3 class="serif">80% of a consultant's claim time is spent chasing evidence.</h3>
+      <p>Hunting timesheets. Reconstructing meetings. Re-interviewing engineers about what they did nine months ago. The high-value work — eligibility judgement, apportionment, defensibility — gets squeezed into what's left.</p>
+    </div>
+    <div class="card">
+      <div class="ix"><span>05</span><span>CLIENT</span></div>
+      <h3 class="serif">Clients hate the admin burden.</h3>
+      <p>The annual R&amp;DTI scramble is the single biggest reason claimants don't re-engage. Friction at the source is a churn engine on both sides.</p>
+    </div>
+  </div>
+</section>
+
+<!-- products -->
+<section id="products" class="wrap reveal">
+  <div class="section-mark">
+    <div class="num">02 — THE PLATFORM</div>
+    <div>
+      <h2 class="serif">Two products. <em>One chain of evidence.</em></h2>
+      <p class="lede">ClaimSure ships as two separately priced products that operate as a single integrated system. Both are encrypted end-to-end. Both anchor to the same immutable evidence chain.</p>
+    </div>
+  </div>
+
+  <div class="products">
+    <div class="product">
+      <div class="tag">PRODUCT 01 · CONSULTANT</div>
+      <h3 class="serif">ClaimSure <em>Consultant</em></h3>
+      <div class="who">FOR THE R&amp;DTI ADVISOR · WEB · DESKTOP</div>
+      <ul>
+        <li><span><b>Specialised assessment engine.</b> Not a general LLM. Trained on R&amp;DTI law, AusIndustry guidance, case precedent, and the Ambitious Australia agenda.</span></li>
+        <li><span><b>Activity selection &amp; apportionment.</b> Reads contemporaneous evidence, structures core vs. supporting, allocates expenditure with full audit trail.</span></li>
+        <li><span><b>Xero &amp; MYOB integration.</b> Pulls expenditure within the evidence window. Date-matches transactions to activities automatically.</span></li>
+        <li><span><b>Daily market signal scan.</b> ATO and AusIndustry announcements, court outcomes, audit-targeting shifts — surfaced and ranked by impact on your live claims.</span></li>
+        <li><span><b>Consultant-in-the-loop.</b> Nothing enters the immutable chain until the consultant has reviewed, edited, and approved.</span></li>
+      </ul>
+    </div>
+    <div class="product">
+      <div class="tag">PRODUCT 02 · CLAIMANT</div>
+      <h3 class="serif">ClaimSure <em>Mobile</em></h3>
+      <div class="who">FOR THE RESEARCHER · iOS · ANDROID · WHITE-LABEL</div>
+      <ul>
+        <li><span><b>White-labelled to your firm.</b> Your brand, your colours. The consultant supplies the app to the claimant as part of the engagement.</span></li>
+        <li><span><b>Capture anything, structure nothing.</b> Photos, voice notes, handwritten scribbles, lab books, screenshots. No forms. No taxonomy. No discipline required.</span></li>
+        <li><span><b>Year-round, in the moment.</b> Researchers tap once at the bench, the whiteboard, the test rig. Evidence is captured at the moment of the experiment — not reconstructed at year-end.</span></li>
+        <li><span><b>Immutable at the source.</b> Every capture is timestamped, hashed, and committed to the chain before the device backs up.</span></li>
+        <li><span><b>Client retains sovereignty.</b> The data belongs to the claimant. The consultant operates on it. ClaimSure cannot read it.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- how it works -->
+<section id="how" class="wrap reveal">
+  <div class="section-mark">
+    <div class="num">03 — HOW IT WORKS</div>
+    <div>
+      <h2 class="serif">From a scribble on a napkin to a <em>defensible</em>, evidenced claim.</h2>
+      <p class="lede">Six stages. End-to-end. Every transition cryptographically witnessed.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 01</span></div>
+      <div>
+        <h4 class="serif">Capture <em>— in the moment of the work.</em></h4>
+        <p>Researchers shoot photos of the whiteboard, voice-note the test result, snap the handwritten calculation. The mobile app accepts anything: image, audio, scribble, video. No fields. No structure. No friction at the point of work.</p>
+        <div class="stamp-line"><span>iOS</span><span>Android</span><span>Offline-first</span><span>Auto-uploaded on Wi-Fi</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 02</span></div>
+      <div>
+        <h4 class="serif">Stamp <em>— immutable, contemporaneous, by design.</em></h4>
+        <p>Each capture is timestamped, hashed, encrypted, and committed to the chain at the moment it lands. A parallel mirror is written to a GitHub repository the client controls. The contemporaneity of every artifact is cryptographically provable to AusIndustry — not asserted, demonstrated.</p>
+        <div class="stamp-line"><span>SHA-256</span><span>Chain-anchored</span><span>GitHub mirror</span><span>Encrypted in flight &amp; at rest</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 03</span></div>
+      <div>
+        <h4 class="serif">Assemble <em>— specialised AI turns chaos into a brief.</em></h4>
+        <p>The engine is not GPT and not a general model. It is purpose-trained on Division 355 of the ITAA 1997, AusIndustry guidance, contemporary case law (Body by Michael, GQHC, Aristocrat and others), and the forward direction of the program under the Ambitious Australia agenda. It reads the captured material and produces a structured project brief: hypothesis, novelty, technical uncertainty, systematic progression, core activities, supporting activities — each line tied back to its source artifact and its timestamp.</p>
+        <div class="stamp-line"><span>Division 355 trained</span><span>Case-law weighted</span><span>Forward-looking</span><span>Refuses hallucinated hypothesis</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 04</span></div>
+      <div>
+        <h4 class="serif">Apportion <em>— expenditure mapped to activity, by date.</em></h4>
+        <p>ClaimSure connects to Xero or MYOB and pulls expenditure across the evidence window. Each transaction is matched against the activity timeline by date, project, and supplier signal. Apportionment is calculated, justified, and traceable down to the line item. No more flat percentages applied to a wages register at June 30.</p>
+        <div class="stamp-line"><span>Xero</span><span>MYOB</span><span>Wage / contractor / overhead split</span><span>Line-item traceability</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 05</span></div>
+      <div>
+        <h4 class="serif">Watch <em>— the program, daily, on the consultant's behalf.</em></h4>
+        <p>Each morning ClaimSure ingests AusIndustry announcements, ATO taxpayer alerts, AAT and Federal Court decisions, public guidance updates, and audit-targeting signals. Anything material to any live claim in the consultant's book is surfaced and ranked. A consultant arrives at their desk already briefed on what changed overnight and which clients it touches.</p>
+        <div class="stamp-line"><span>ATO</span><span>AusIndustry</span><span>AAT / FCA</span><span>Ranked by client exposure</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="marker"><span class="node"></span><span>STAGE 06</span></div>
+      <div>
+        <h4 class="serif">Review &amp; release <em>— the consultant approves, the chain seals.</em></h4>
+        <p>The consultant reviews the assembled claim, edits, challenges, restructures. Nothing is filed and nothing enters the immutable chain until they sign off. At sign-off, the claim file — narrative, expenditure schedule, evidence index, source artifacts — is sealed as a single cryptographic block. From this moment forward it cannot be quietly edited. That is the point.</p>
+        <div class="stamp-line"><span>Consultant-in-loop</span><span>Single sealed block</span><span>Re-openable only via tracked amendment</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- differentiators -->
+<section class="wrap reveal">
+  <div class="section-mark">
+    <div class="num">04 — WHY IT'S DIFFERENT</div>
+    <div>
+      <h2 class="serif">Not another RPA. Not GPT with a prompt. <em>A purpose-built instrument.</em></h2>
+      <p class="lede">Five things ClaimSure does that nothing else in the Australian R&amp;DTI market does — and that, increasingly, the program demands.</p>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="ix">PILLAR 01</div>
+      <h4 class="serif"><em>Forward-looking,</em> not retrospective.</h4>
+      <p>The engine is trained on where the program is going — Ambitious Australia priorities, recent enforcement direction, the trajectory of consultant-liability case law — not just the historical guidance most tools rely on.</p>
+    </div>
+    <div class="pillar">
+      <div class="ix">PILLAR 02</div>
+      <h4 class="serif"><em>One-strike aware</em> from the ground up.</h4>
+      <p>Refuses to produce a hypothesis without prior, dated evidence supporting it. Will not write claim narrative that the chain cannot defend. The architecture itself enforces the doctrine the program now enforces.</p>
+    </div>
+    <div class="pillar">
+      <div class="ix">PILLAR 03</div>
+      <h4 class="serif"><em>Specialised,</em> not general.</h4>
+      <p>The analysis is performed by an engine built for one task. It does not invent. It does not embellish. It maps source evidence to legal criteria with explicit citation back to the artifact and its timestamp. Hallucination is structurally suppressed.</p>
+    </div>
+    <div class="pillar">
+      <div class="ix">PILLAR 04</div>
+      <h4 class="serif">A <em>liability shield</em> for the consultant.</h4>
+      <p>Designed around the new personal-liability reality. Every assertion in the claim is traceable to a contemporaneous, stamped artifact. If challenged, the consultant has the trail, in the form the examiner requires, ready.</p>
+    </div>
+    <div class="pillar">
+      <div class="ix">PILLAR 05</div>
+      <h4 class="serif">Built on <em>immutable contemporaneity.</em></h4>
+      <p>Every photo, voice note, scribble, and synthesis is hashed and chain-committed at capture. "After-the-fact reconstruction" — the most common reason refunds are now disallowed — is structurally impossible inside ClaimSure.</p>
+    </div>
+    <div class="pillar">
+      <div class="ix">PILLAR 06</div>
+      <h4 class="serif">Built in <em>Australia,</em> for the Australian program.</h4>
+      <p>Sovereign data residency. Trained on Australian law and Australian case precedent. Operated by Australians who have lived through R&amp;DTI claims, examinations, and consultant-side liability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- big stat -->
+<section class="wrap stat reveal">
+  <div class="num serif">85<em>–95%</em></div>
+  <div class="copy">
+    <h3 class="serif">Of consultant time, returned.</h3>
+    <p>ClaimSure does the assembly. The consultant does the judgement. Quality does not depreciate — it improves. Every claim is fully evidenced, every hypothesis prior-supported, every line of apportionment traceable. The hours that used to vanish into chasing photos of a whiteboard come back to the firm.</p>
+    <div class="sig">SOURCE · CLAIMSURE OPERATIONS · INDEPENDENT VALIDATION IN-PROGRESS</div>
+  </div>
+</section>
+
+<!-- sovereignty -->
+<section id="sovereignty" class="sov">
+  <div class="wrap sov-inner reveal">
+    <div>
+      <h3 class="serif">Your client's data <em>never leaves their control.</em></h3>
+      <p style="color:var(--bone-2);font-size:16.5px;line-height:1.6;margin-top:22px;max-width:48ch">ClaimSure is not a data-vacuum SaaS. The architecture starts from the position that the consultant's clients own their information, the consultant operates on it, and ClaimSure provides infrastructure. Nothing more.</p>
+    </div>
+    <ul>
+      <li>
+        <div class="k">01</div>
+        <div class="v"><b>Encrypted in flight and at rest.</b><span>End-to-end. Keys held in HSM. ClaimSure operators cannot read claim data.</span></div>
+      </li>
+      <li>
+        <div class="k">02</div>
+        <div class="v"><b>Zero-access by default.</b><span>The ClaimSure team cannot view claim content unless the consultant opens a support ticket explicitly granting access. Every access event is logged to the chain.</span></div>
+      </li>
+      <li>
+        <div class="k">03</div>
+        <div class="v"><b>Portable on demand.</b><span>The client can download the complete file — every artifact, every analysis, every chain record — at any time. Leaving costs nothing and loses nothing.</span></div>
+      </li>
+      <li>
+        <div class="k">04</div>
+        <div class="v"><b>Sovereign residency.</b><span>Data and chain anchored within Australian jurisdiction. Built for the Department's expectations around custody of R&amp;DTI material.</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- roadmap -->
+<section id="roadmap" class="wrap reveal">
+  <div class="section-mark">
+    <div class="num">05 — ROADMAP</div>
+    <div>
+      <h2 class="serif">A 24-month forward plan. <em>The platform compounds.</em></h2>
+      <p class="lede">ClaimSure ships today as the consultant platform and the white-label mobile app. Both have a sequenced pipeline of feature releases over the next two years.</p>
+    </div>
+  </div>
+
+  <div class="roadmap">
+    <div class="rm">
+      <div class="when"><span>NOW</span><span>v1.0</span></div>
+      <h4 class="serif">Core <em>platform.</em></h4>
+      <p>Capture, chain, AI assembly, Xero / MYOB integration, daily ATO &amp; AusIndustry signal scan, consultant-in-loop review, immutable claim sealing.</p>
+      <div class="delta">FY25–26 — LIVE</div>
+    </div>
+    <div class="rm">
+      <div class="when"><span>+ 6–12 MO.</span><span>v1.5</span></div>
+      <h4 class="serif">Audit <em>defence assistant.</em></h4>
+      <p>Examination-mode workflows. Live correspondence assembly against AusIndustry queries. Scenario modelling for claim restructure. Consultant-side knowledge index of every prior ClaimSure file.</p>
+      <div class="delta">CONSULTANT-SIDE EXPANSION</div>
+    </div>
+    <div class="rm">
+      <div class="when"><span>+ 18–24 MO.</span><span>v2.0</span></div>
+      <h4 class="serif">Autonomous <em>R&amp;DTI financing.</em></h4>
+      <p>Approve refund-secured loans inside the platform in twelve minutes. Cost of acquisition near zero. Lower-value claims become economically lendable. The refund becomes a liquid asset the moment the chain seals.</p>
+      <div class="delta">NEW REVENUE SURFACE · CONSULTANT + CLAIMANT</div>
+    </div>
+  </div>
+</section>
+
+<!-- close -->
+<section class="wrap close reveal">
+  <h2 class="serif">The first of its kind.<br>Built for the Australia <em>that is coming.</em></h2>
+  <div class="sig">
+    <div>
+      <div class="k">CLAIMSURE</div>
+      <div>A product of Omniscient AI Pty Ltd</div>
+    </div>
+    <div class="right">
+      <div class="k">STAMPED</div>
+      <div>2026.05.21 · 14:23 AEST · BLOCK #00184_2A</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© Omniscient AI Pty Ltd · Mornington Peninsula · Sovereign infrastructure</div>
+  <div>ClaimSure™ · Patent &amp; trademark pending</div>
+</footer>
+
+<script>
+  // small scroll-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

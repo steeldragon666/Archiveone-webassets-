@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0d;--ink-2:#131316;--ink-3:#1c1c20;
+    --bone:#f0ebe2;--bone-2:#cdc7bd;--bone-3:#8a857c;--bone-4:#5d594f;
+    --amber:#e1a23a;--amber-soft:#b88a3d;--sage:#7a9685;--rust:#c46a48;
+    --rule:rgba(240,235,226,.10);--rule-strong:rgba(240,235,226,.22);
+    --f-serif:"Fraunces","Times New Roman",serif;
+    --f-sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--bone);font-family:var(--f-sans);}
+  .stage{padding:24px;box-sizing:border-box;width:700px;}
+  .row{display:flex;align-items:center;gap:14px;}
+  .col{display:flex;flex-direction:column;}
+  .mono{font-family:var(--f-mono);letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--bone-3);}
+  .mono--amber{color:var(--amber);}
+  .swatch{position:relative;border-radius:4px;overflow:hidden;}
+  .swatch .meta{position:absolute;left:10px;bottom:8px;color:var(--bone);text-shadow:0 0 8px rgba(0,0,0,.6);}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3);}
+  .label-row b{font-weight:500;color:var(--bone);letter-spacing:.04em;text-transform:none;font-family:var(--f-mono);}
+  .diamond{display:inline-block;background:var(--amber);transform:rotate(45deg);}
+  .diamond--outline{background:transparent;border:1px solid var(--amber);}
+  .hairline{height:1px;background:var(--amber);opacity:.7;}
+  .pad{padding:16px;}
+</style></head><body><div class="stage" style="width:700px">
+  <div style="position:relative;height:220px;background:var(--ink);border:1px solid var(--rule);border-radius:4px;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:linear-gradient(to right,rgba(240,235,226,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(240,235,226,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,#000 30%,transparent 95%);mask-image:radial-gradient(ellipse 90% 70% at 50% 50%,#000 30%,transparent 95%);"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 35% at 50% 100%,rgba(225,162,58,.10),transparent 70%);"></div>
+    <div style="position:absolute;left:18px;top:18px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--bone-3);text-transform:uppercase;">DOTTED GRID · 96PX</div>
+    <div style="position:absolute;right:18px;bottom:18px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;">AMBER WASH · BOTTOM</div>
+  </div>
+  <div class="label-row"><span>STAGE BACKDROP</span><span>NEVER REPLACE WITH IMAGERY</span></div>
+</div></body></html>

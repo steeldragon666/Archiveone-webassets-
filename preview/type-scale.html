@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0d;--ink-2:#131316;--ink-3:#1c1c20;
+    --bone:#f0ebe2;--bone-2:#cdc7bd;--bone-3:#8a857c;--bone-4:#5d594f;
+    --amber:#e1a23a;--amber-soft:#b88a3d;--sage:#7a9685;--rust:#c46a48;
+    --rule:rgba(240,235,226,.10);--rule-strong:rgba(240,235,226,.22);
+    --f-serif:"Fraunces","Times New Roman",serif;
+    --f-sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--bone);font-family:var(--f-sans);}
+  .stage{padding:24px;box-sizing:border-box;width:700px;}
+  .mono{font-family:var(--f-mono);letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--bone-3);}
+  .mono--amber{color:var(--amber);}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3);}
+  .diamond{display:inline-block;background:var(--amber);transform:rotate(45deg);width:8px;height:8px;}
+</style></head><body><div class="stage">
+  <div style="padding:20px 24px;background:var(--ink-2);border:1px solid var(--rule-strong);border-radius:4px;font-family:var(--f-mono);font-size:12px;color:var(--bone-2);">
+    <div class="mono mono--amber" style="margin-bottom:14px;">TYPE SCALE</div>
+    
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-display-xl</span>
+        <span style="color:var(--bone);text-align:right;">168px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Cold open / end card</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-display-lg</span>
+        <span style="color:var(--bone);text-align:right;">140px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Founder offer</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-display-md</span>
+        <span style="color:var(--bone);text-align:right;">88px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Scene title</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-headline</span>
+        <span style="color:var(--bone);text-align:right;">44px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Tagline</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-body-lg</span>
+        <span style="color:var(--bone);text-align:right;">22px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Lede</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-mono-lg</span>
+        <span style="color:var(--bone);text-align:right;">14px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Stage label</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-mono</span>
+        <span style="color:var(--bone);text-align:right;">12px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Row label</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 60px 1fr;gap:14px;padding:6px 0;border-bottom:1px solid var(--rule);">
+        <span style="color:var(--amber);">--t-mono-sm</span>
+        <span style="color:var(--bone);text-align:right;">10.5px</span>
+        <span style="color:var(--bone-3);font-family:var(--f-sans);text-transform:none;letter-spacing:0;">Caption</span>
+      </div>
+  </div>
+</div></body></html>

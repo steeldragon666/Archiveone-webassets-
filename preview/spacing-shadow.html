@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b0d;--ink-2:#131316;--ink-3:#1c1c20;
+    --bone:#f0ebe2;--bone-2:#cdc7bd;--bone-3:#8a857c;--bone-4:#5d594f;
+    --amber:#e1a23a;--amber-soft:#b88a3d;--sage:#7a9685;--rust:#c46a48;
+    --rule:rgba(240,235,226,.10);--rule-strong:rgba(240,235,226,.22);
+    --f-serif:"Fraunces","Times New Roman",serif;
+    --f-sans:"Geist",ui-sans-serif,system-ui,sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--bone);font-family:var(--f-sans);}
+  .stage{padding:24px;box-sizing:border-box;width:700px;}
+  .mono{font-family:var(--f-mono);letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--bone-3);}
+  .mono--amber{color:var(--amber);}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-3);}
+  .diamond{display:inline-block;background:var(--amber);transform:rotate(45deg);width:8px;height:8px;}
+</style></head><body><div class="stage">
+  <div style="padding:32px 24px;background:var(--ink-2);border:1px solid var(--rule-strong);border-radius:4px;display:flex;gap:20px;justify-content:space-around;align-items:center;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="width:130px;height:80px;background:var(--ink-3);border:1px solid var(--rule-strong);border-radius:4px;"></div>
+      <div style="font-family:var(--f-mono);font-size:9px;color:var(--bone-3);letter-spacing:.16em;">FLAT</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="width:130px;height:80px;background:var(--ink-3);border:1px solid var(--rule-strong);border-radius:4px;box-shadow:0 24px 48px rgba(0,0,0,.5);"></div>
+      <div style="font-family:var(--f-mono);font-size:9px;color:var(--bone-3);letter-spacing:.16em;">--shadow-card</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+      <div style="width:130px;height:80px;background:var(--ink-3);border:1px solid var(--amber);border-radius:4px;box-shadow:0 0 20px rgba(225,162,58,.25);"></div>
+      <div style="font-family:var(--f-mono);font-size:9px;color:var(--amber);letter-spacing:.16em;">--amber-glow</div>
+    </div>
+  </div>
+  <div class="label-row"><span>ELEVATION</span><span>FLAT BY DEFAULT · GLOW = SEALED</span></div>
+</div></body></html>

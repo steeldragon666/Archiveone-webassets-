@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArchiveOne — Claimant mobile app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0b0d; }
+  #root { min-height: 100vh; }
+  * { box-sizing: border-box; }
+  ::selection { background: #e1a23a; color: #0b0b0d; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(240,235,226,.15); border-radius: 4px; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<template id="__bundler_thumbnail" data-bg-color="#0b0b0d">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0b0b0d"/>
+    <!-- subtle grid -->
+    <defs>
+      <pattern id="grid" x="0" y="0" width="64" height="64" patternUnits="userSpaceOnUse">
+        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="rgba(240,235,226,0.045)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="800" fill="url(#grid)" opacity="0.6"/>
+    <!-- four iPhone silhouettes -->
+    <g transform="translate(120,180)">
+      <rect x="0"   y="0" width="180" height="440" rx="36" fill="#131316" stroke="rgba(240,235,226,0.22)"/>
+      <rect x="240" y="0" width="180" height="440" rx="36" fill="#131316" stroke="rgba(240,235,226,0.22)"/>
+      <rect x="480" y="0" width="180" height="440" rx="36" fill="#131316" stroke="rgba(240,235,226,0.22)"/>
+      <rect x="720" y="0" width="180" height="440" rx="36" fill="#131316" stroke="rgba(240,235,226,0.22)"/>
+      <!-- amber bullet on each -->
+      <rect x="78"  y="200" width="24" height="24" fill="#e1a23a" transform="rotate(45 90 212)"/>
+      <rect x="318" y="200" width="24" height="24" fill="#e1a23a" transform="rotate(45 330 212)"/>
+      <rect x="558" y="200" width="24" height="24" fill="#e1a23a" transform="rotate(45 570 212)"/>
+      <rect x="798" y="200" width="24" height="24" fill="#e1a23a" transform="rotate(45 810 212)"/>
+    </g>
+    <!-- amber wash at bottom -->
+    <defs>
+      <radialGradient id="wash" cx="50%" cy="100%" r="50%">
+        <stop offset="0%" stop-color="#e1a23a" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#e1a23a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#wash)"/>
+    <!-- wordmark -->
+    <text x="600" y="720" text-anchor="middle"
+          font-family="Fraunces, Georgia, serif" font-size="56" font-weight="500" fill="#f0ebe2"
+          letter-spacing="-1">ArchiveOne</text>
+    <text x="600" y="760" text-anchor="middle"
+          font-family="JetBrains Mono, monospace" font-size="14" fill="#8a857c" letter-spacing="4">
+      CLAIMANT MOBILE · FY26/27
+    </text>
+  </svg>
+</template>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="mobile-screens.jsx"></script>
+<script type="text/babel" src="mobile-app.jsx"></script>
+</body>
+</html>
